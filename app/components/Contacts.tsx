@@ -1,18 +1,18 @@
 import { useState, type CSSProperties } from "react";
-import { FAQ, HOURS, SITE } from "~/lib/site";
+import { BRAND_PAGES, FAQ, HOURS, SITE } from "~/lib/site";
 import { useInView, useOpenStatus } from "~/lib/hooks";
 import { Arrow, BrandMark, CropMarks, OpenNow, Reveal, SectionHead } from "./ui";
 import { NAV } from "./Header";
 
-export function Faq() {
+export function Faq({ items = FAQ, index = "06" }: { items?: { q: string; a: string }[]; index?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="px-5 py-28 lg:py-40">
       <div className="mx-auto max-w-[1320px]">
-        <SectionHead index="06" label="Вопросы" lines={["Частые", "вопросы"]} />
+        <SectionHead index={index} label="Вопросы" lines={["Частые", "вопросы"]} />
         <div className="mt-16 grid gap-x-5 lg:grid-cols-4">
           <ul className="border-t border-ink lg:col-span-3 lg:col-start-2">
-            {FAQ.map((f, i) => {
+            {items.map((f, i) => {
               const isOpen = open === i;
               return (
                 <Reveal as="li" key={f.q} delay={i * 50} className="border-b border-rule">
@@ -91,11 +91,11 @@ function Week() {
   );
 }
 
-export function Contacts() {
+export function Contacts({ index = "07" }: { index?: string }) {
   return (
     <section id="contacts" className="px-5 py-28 lg:py-40">
       <div className="mx-auto max-w-[1320px]">
-        <SectionHead index="07" label="Контакты" lines={["Ибраимова, 108б.", <span className="text-ink-3">Ждём вас.</span>]} />
+        <SectionHead index={index} label="Контакты" lines={["Ибраимова, 108б.", <span className="text-ink-3">Ждём вас.</span>]} />
 
         <div className="mt-16 grid gap-x-5 gap-y-12 lg:grid-cols-4">
           <Reveal className="flex min-w-0 flex-col gap-12 lg:col-span-2">
@@ -141,7 +141,7 @@ export function Contacts() {
               <CropMarks />
               <div className="relative h-full min-h-[414px] overflow-hidden">
                 <iframe
-                  title="Service M на карте"
+                  title="SERVICEM на карте"
                   src={SITE.mapEmbed}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -149,7 +149,7 @@ export function Contacts() {
                 />
               </div>
               <div className="absolute bottom-3 left-3 bg-paper px-4 py-3 text-[13px]">
-                <div className="font-medium">Service M</div>
+                <div className="font-medium">SERVICEM</div>
                 <div className="text-ink-2">{SITE.street}</div>
               </div>
             </div>
@@ -197,9 +197,11 @@ export function Footer() {
           </div>
           <div className="col-span-2 flex flex-col items-start gap-2 lg:col-span-1">
             <span className="mb-1 text-[12px] text-ink-3">Мы ремонтируем</span>
-            <span>Samsung — официально</span>
-            <span>Apple — официально</span>
-            <span>Xiaomi, Redmi, POCO</span>
+            {BRAND_PAGES.map((b) => (
+              <a key={b.path} href={b.path} className="group w-fit">
+                <span className="u-link pb-0.5">{b.h1.join(" ")}</span>
+              </a>
+            ))}
             <a href="#top" className="group mt-6 inline-flex items-center gap-2 font-medium">
               <span className="u-link pb-0.5">Наверх</span>
               <Arrow className="size-4 -rotate-90" />
@@ -208,7 +210,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-rule pt-5 text-[12px] leading-relaxed text-ink-3 lg:flex-row">
-          <span>© {new Date().getFullYear()} Service M</span>
+          <span>© {new Date().getFullYear()} SERVICEM</span>
           <span className="max-w-[46rem] lg:text-right">
             Samsung и Galaxy — товарные знаки Samsung Electronics Co., Ltd. Apple, iPhone и iPad — товарные знаки Apple
             Inc. Xiaomi, Redmi и POCO — товарные знаки Xiaomi Inc.

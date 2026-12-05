@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { SITE } from "~/lib/site";
+import { useIntroReady } from "~/lib/hooks";
 import { AppleWordmark, Button, CropMarks, Lines, OpenNow, SamsungLogo, XiaomiMark } from "./ui";
 
 const PARTS = [
@@ -107,23 +108,8 @@ function DeviceVisual() {
 }
 
 export function Hero() {
-  const [ready, setReady] = useState(false);
-
   // Стартуем, когда загрузились шрифты: иначе текст перестраивается посреди анимации.
-  useEffect(() => {
-    let done = false;
-    const go = () => {
-      if (done) return;
-      done = true;
-      requestAnimationFrame(() => {
-        document.documentElement.classList.add("is-ready");
-        setReady(true);
-      });
-    };
-    document.fonts?.ready.then(go);
-    const t = setTimeout(go, 1500);
-    return () => clearTimeout(t);
-  }, []);
+  const ready = useIntroReady();
 
   const partners: { label: string; node: ReactNode }[] = [
     { label: "Авторизованный сервисный центр", node: <SamsungLogo className="text-accent text-[clamp(1.5rem,2.6vw,2.15rem)]" /> },
@@ -154,7 +140,7 @@ export function Hero() {
           <div className="fit flex min-w-0 flex-col lg:col-span-2 lg:pr-4">
             <div className="intro" style={{ "--d": "0ms" } as CSSProperties}>
               <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-ink pt-3 text-[13px] text-ink-2">
-                <span>Авторизованный сервисный центр Samsung и Apple</span>
+                <span>Ремонт Samsung, iPhone и Xiaomi — авторизованный сервисный центр</span>
                 <span className="text-ink-3">Бишкек</span>
               </div>
             </div>
@@ -171,8 +157,8 @@ export function Hero() {
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-auto lg:pt-12">
               <div className="intro" style={{ "--d": "500ms" } as CSSProperties}>
                 <p className="text-[16px] leading-relaxed text-ink-2">
-                  Официальный ремонт Samsung и Apple, обслуживание Xiaomi. Оригинальные запчасти и диагностика
-                  инструментами производителя.
+                  Официальный ремонт телефонов и планшетов Samsung и Apple в Бишкеке, обслуживание Xiaomi, Redmi
+                  и POCO. Оригинальные запчасти и диагностика инструментами производителя.
                 </p>
               </div>
               <div className="intro flex flex-col gap-2" style={{ "--d": "650ms" } as CSSProperties}>

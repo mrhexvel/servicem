@@ -3,11 +3,11 @@ import { HOURS, SITE } from "~/lib/site";
 import { BrandMark, OpenNow } from "./ui";
 
 export const NAV = [
-  ["Бренды", "#brands"],
-  ["Услуги", "#services"],
-  ["Как работаем", "#process"],
-  ["Вопросы", "#faq"],
-  ["Контакты", "#contacts"],
+  ["Бренды", "/#brands"],
+  ["Услуги", "/#services"],
+  ["Как работаем", "/#process"],
+  ["Вопросы", "/#faq"],
+  ["Контакты", "/#contacts"],
 ] as const;
 
 export function Header() {
@@ -52,7 +52,7 @@ export function Header() {
             scrolled ? "h-[60px]" : "h-[76px]"
           }`}
         >
-          <a href="#top" aria-label="Service M — на главную" onClick={() => setOpen(false)} className="relative z-10">
+          <a href="/" aria-label="SERVICEM — на главную" onClick={() => setOpen(false)} className="relative z-10">
             <BrandMark />
           </a>
 

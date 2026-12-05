@@ -103,3 +103,23 @@ export function useOpenStatus() {
   }, []);
   return status;
 }
+
+/** Ждём шрифты и включаем вступительные анимации (класс is-ready на <html>). */
+export function useIntroReady() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      requestAnimationFrame(() => {
+        document.documentElement.classList.add("is-ready");
+        setReady(true);
+      });
+    };
+    document.fonts?.ready.then(go);
+    const t = setTimeout(go, 1500);
+    return () => clearTimeout(t);
+  }, []);
+  return ready;
+}

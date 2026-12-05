@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { SERVICES, type BrandKey } from "~/lib/site";
+import { BRAND_PAGES, SERVICES, type BrandKey } from "~/lib/site";
 import { Arrow, Reveal, SectionHead } from "./ui";
 
 const TABS: { key: BrandKey; label: string; color: string }[] = [
@@ -76,6 +76,10 @@ export function Services() {
             <p className="mt-8 max-w-[18rem] text-[14px] leading-relaxed text-ink-2">
               Стоимость и срок называем после диагностики — до начала работ.
             </p>
+            <a href={BRAND_PAGES.find((b) => b.key === brand)!.path} className="group mt-6 inline-flex items-center gap-2 text-[14px] font-medium">
+              <span className="u-link pb-0.5">{BRAND_PAGES.find((b) => b.key === brand)!.h1.join(" ")}</span>
+              <Arrow className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+            </a>
           </Reveal>
 
           <ul key={brand} className="min-w-0 border-t border-ink lg:col-span-3">

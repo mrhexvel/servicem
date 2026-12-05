@@ -8,18 +8,19 @@ import { Guides } from "~/components/ui";
 import { Request } from "~/components/Request";
 import { Contacts, Faq, Footer } from "~/components/Contacts";
 import { handleLead } from "~/lib/lead.server";
+import { businessLd, faqLd, pageMeta } from "~/lib/seo";
+import { FAQ } from "~/lib/site";
 
 export function meta({}: Route.MetaArgs) {
-  const title = "Service M — авторизованный сервисный центр Samsung и Apple в Бишкеке";
-  const description =
-    "Официальный ремонт Samsung и Apple, обслуживание Xiaomi. Оригинальные запчасти, сертифицированные инженеры. Бишкек, ул. Ибраимова 108б. +996 227 100 100.";
   return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:locale", content: "ru_RU" },
+    ...pageMeta({
+      title: "Ремонт Samsung, iPhone и Xiaomi в Бишкеке — авторизованный сервисный центр | SERVICEM",
+      description:
+        "Авторизованный сервисный центр Samsung и Apple в Бишкеке. Ремонт телефонов Samsung, iPhone, iPad, Xiaomi: замена экрана и аккумулятора, ремонт после воды, гарантийный ремонт. Ул. Ибраимова 108б, +996 227 100 100.",
+      path: "/",
+    }),
+    businessLd(),
+    faqLd(FAQ),
   ];
 }
 

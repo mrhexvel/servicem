@@ -158,18 +158,32 @@ export function OpenNow({ className = "", tone = "ink" }: { className?: string; 
 
 /* ---------- Знаки ---------- */
 
+/**
+ * Знак SERVICEM: буква «S» одной линией в метках обреза — как рамки чертежей на сайте.
+ */
+export function LogoGlyph({ tone = "ink", className = "size-8" }: { tone?: "ink" | "paper"; className?: string }) {
+  const line = tone === "ink" ? "#0d0e12" : "#f4f3ee";
+  return (
+    <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} aria-hidden>
+      <path d="M1 8V1h7M24 1h7v7M31 24v7h-7M8 31H1v-7" stroke="#2f4bdc" strokeWidth="2" fill="none" />
+      <path
+        d="M23.5 9.5H12a3.25 3.25 0 0 0 0 6.5h8a3.25 3.25 0 0 1 0 6.5H8.5"
+        stroke={line}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 export function BrandMark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   const fg = tone === "ink" ? "#0d0e12" : "#f4f3ee";
-  const bg = tone === "ink" ? "#f4f3ee" : "#0d0e12";
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
-      <svg viewBox="0 0 28 28" className="size-7 shrink-0" aria-hidden>
-        <rect width="28" height="28" fill={fg} />
-        <path d="M7 20V8l7 7 7-7v12" stroke={bg} strokeWidth="2.4" fill="none" strokeLinejoin="miter" />
-        <rect x="22" y="22" width="6" height="6" fill="#2f4bdc" />
-      </svg>
-      <span className="font-display text-[16px] font-semibold tracking-tight" style={{ color: fg }}>
-        Service M
+      <LogoGlyph tone={tone} />
+      <span className="font-display text-[17px] font-bold leading-none tracking-[0.02em]" style={{ color: fg }}>
+        SERVICEM
       </span>
     </span>
   );
