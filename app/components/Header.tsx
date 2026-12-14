@@ -52,7 +52,7 @@ export function Header() {
             scrolled ? "h-[60px]" : "h-[76px]"
           }`}
         >
-          <a href="/" aria-label="SERVICEM — на главную" onClick={() => setOpen(false)} className="relative z-10">
+          <a href="/" aria-label={`${SITE.name} — на главную`} onClick={() => setOpen(false)} className="relative z-10">
             <BrandMark />
           </a>
 

@@ -141,7 +141,7 @@ export function Contacts({ index = "07" }: { index?: string }) {
               <CropMarks />
               <div className="relative h-full min-h-[414px] overflow-hidden">
                 <iframe
-                  title="SERVICEM на карте"
+                  title={`${SITE.name} на карте`}
                   src={SITE.mapEmbed}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -149,7 +149,7 @@ export function Contacts({ index = "07" }: { index?: string }) {
                 />
               </div>
               <div className="absolute bottom-3 left-3 bg-paper px-4 py-3 text-[13px]">
-                <div className="font-medium">SERVICEM</div>
+                <div className="font-medium">{SITE.name}</div>
                 <div className="text-ink-2">{SITE.street}</div>
               </div>
             </div>
@@ -210,7 +210,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-rule pt-5 text-[12px] leading-relaxed text-ink-3 lg:flex-row">
-          <span>© {new Date().getFullYear()} SERVICEM</span>
+          <span>© {new Date().getFullYear()} {SITE.name}</span>
           <span className="max-w-[46rem] lg:text-right">
             Samsung и Galaxy — товарные знаки Samsung Electronics Co., Ltd. Apple, iPhone и iPad — товарные знаки Apple
             Inc. Xiaomi, Redmi и POCO — товарные знаки Xiaomi Inc.

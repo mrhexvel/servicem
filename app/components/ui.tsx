@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useInView, useOpenStatus } from "~/lib/hooks";
+import { SITE } from "~/lib/site";
 
 export function Reveal({
   children,
@@ -159,7 +160,7 @@ export function OpenNow({ className = "", tone = "ink" }: { className?: string; 
 /* ---------- Знаки ---------- */
 
 /**
- * Знак SERVICEM: буква «S» одной линией в метках обреза — как рамки чертежей на сайте.
+ * Знак сервиса: буква «S» одной линией в метках обреза — как рамки чертежей на сайте.
  */
 export function LogoGlyph({ tone = "ink", className = "size-8" }: { tone?: "ink" | "paper"; className?: string }) {
   const line = tone === "ink" ? "#0d0e12" : "#f4f3ee";
@@ -182,8 +183,8 @@ export function BrandMark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
       <LogoGlyph tone={tone} />
-      <span className="font-display text-[17px] font-bold leading-none tracking-[0.02em]" style={{ color: fg }}>
-        SERVICEM
+      <span className="font-display text-[12px] font-bold leading-none tracking-[0.02em] min-[360px]:text-[15px] sm:text-[17px]" style={{ color: fg }}>
+        {SITE.name}
       </span>
     </span>
   );

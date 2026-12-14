@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { data } from "react-router";
 import type { Route } from "./+types/brand";
 import { Header } from "~/components/Header";
+import { AppleBenefits } from "~/components/AppleBenefits";
 import { Process } from "~/components/Process";
 import { Request } from "~/components/Request";
 import { Contacts, Faq, Footer } from "~/components/Contacts";
@@ -25,7 +26,7 @@ export async function action({ request }: Route.ActionArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const page = BRAND_PAGES.find((b) => b.key === loaderData?.key);
-  if (!page) return [{ title: "Страница не найдена — SERVICEM" }];
+  if (!page) return [{ title: `Страница не найдена — ${SITE.name}` }];
   return [
     ...pageMeta({ title: page.title, description: page.description, path: page.path }),
     businessLd(),
@@ -58,7 +59,7 @@ export default function BrandRoute({ loaderData }: Route.ComponentProps) {
           <div className="mx-auto max-w-[1320px]">
             <nav aria-label="Навигация" className="flex flex-wrap gap-x-2 border-t border-ink pt-3 text-[13px] text-ink-3">
               <a href="/" className="u-link pb-0.5 text-ink-2">
-                SERVICEM
+                {SITE.name}
               </a>
               <span>/</span>
               <span>{page.h1.join(" ")}</span>
@@ -100,6 +101,8 @@ export default function BrandRoute({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
         </section>
+
+        {page.key === "apple" && <AppleBenefits />}
 
         {/* Услуги — все открыты: полный текст виден людям и поисковикам */}
         <section id="services" className="px-5 py-24 lg:py-32">

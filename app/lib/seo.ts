@@ -47,7 +47,7 @@ export function businessLd(): MetaDescriptor {
     "@type": ["LocalBusiness", "ElectronicsStore"],
     "@id": BUSINESS_ID,
     name: SITE.name,
-    alternateName: ["Сервис М", "Servicem", "Service M"],
+    alternateName: ["Сервис Мобайл"],
     description:
       "Авторизованный сервисный центр Samsung и Apple в Бишкеке. Ремонт телефонов и планшетов Samsung, iPhone, iPad, Xiaomi, Redmi и POCO.",
     url: SITE.url + "/",
@@ -121,7 +121,7 @@ export function brandLd(b: BrandPage, services: { title: string; text: string }[
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "SERVICEM", item: SITE.url + "/" },
+        { "@type": "ListItem", position: 1, name: SITE.name, item: SITE.url + "/" },
         { "@type": "ListItem", position: 2, name: b.h1.join(" "), item: url },
       ],
     }),

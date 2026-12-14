@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { STEPS } from "~/lib/site";
+import { SITE, STEPS } from "~/lib/site";
 import { useInView, useScrollProgress } from "~/lib/hooks";
 import { SectionHead } from "./ui";
 
@@ -37,7 +37,7 @@ export function Compare() {
             {/* Шапка таблицы (на мобильном — только синяя плашка) */}
             <div className="hidden items-end border-b border-ink pb-4 text-[13px] text-ink-3 md:flex">Критерий</div>
             <div className="bg-accent px-5 pb-5 pt-8 text-white sm:px-6 md:col-span-2">
-              <div className="font-display text-[clamp(1.3rem,2.2vw,1.8rem)] font-semibold tracking-tight">SERVICEM</div>
+              <div className="font-display text-[clamp(1.3rem,2.2vw,1.8rem)] font-semibold tracking-tight">{SITE.name}</div>
               <div className="mt-1 text-[13px] text-white/65">Авторизованный сервис Samsung и Apple</div>
             </div>
             <div className="hidden items-end border-b border-ink pb-4 text-[15px] font-medium text-ink-2 md:flex">

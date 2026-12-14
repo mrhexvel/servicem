@@ -9,12 +9,12 @@ import { Request } from "~/components/Request";
 import { Contacts, Faq, Footer } from "~/components/Contacts";
 import { handleLead } from "~/lib/lead.server";
 import { businessLd, faqLd, pageMeta } from "~/lib/seo";
-import { FAQ } from "~/lib/site";
+import { FAQ, SITE } from "~/lib/site";
 
 export function meta({}: Route.MetaArgs) {
   return [
     ...pageMeta({
-      title: "Ремонт Samsung, iPhone и Xiaomi в Бишкеке — авторизованный сервисный центр | SERVICEM",
+      title: `Ремонт Samsung, iPhone и Xiaomi в Бишкеке — авторизованный сервисный центр | ${SITE.name}`,
       description:
         "Авторизованный сервисный центр Samsung и Apple в Бишкеке. Ремонт телефонов Samsung, iPhone, iPad, Xiaomi: замена экрана и аккумулятора, ремонт после воды, гарантийный ремонт. Ул. Ибраимова 108б, +996 227 100 100.",
       path: "/",
